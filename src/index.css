@@ -1,0 +1,275 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 142 76% 36%;
+    --primary-foreground: 355.7 100% 97.3%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 142 76% 36%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    
+    /* Nutria Brand Colors - Light Theme */
+    --nutria-green: 142.1 76.2% 36.3%;
+    --nutria-orange: 30 100% 54%;
+    --nutria-purple: 271 81% 33%;
+    --nutria-gold: 51 100% 50%;
+    --nutria-platinum: 0 0% 90%;
+    --nutria-green-light: 142.1 76.2% 46.3%;
+    --nutria-orange-light: 30 100% 64%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 142 76% 36%;
+    --primary-foreground: 355.7 100% 97.3%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 142 76% 36%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    
+    /* Nutria Brand Colors */
+    --nutria-green: 142.1 76.2% 36.3%;
+    --nutria-orange: 30 100% 54%;
+    --nutria-purple: 271 81% 33%;
+    --nutria-gold: 51 100% 50%;
+    --nutria-platinum: 0 0% 90%;
+    --nutria-green-light: 142.1 76.2% 46.3%;
+    --nutria-orange-light: 30 100% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.5s ease-out;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.shimmer-effect {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Section title styling */
+.section-title {
+  @apply text-3xl md:text-4xl font-bold text-center mb-16 text-gradient;
+}
+
+/* Custom gradients */
+.bg-gradient-nutria {
+  background: linear-gradient(135deg, #10b981 0%, #f59e0b 25%, #8b5cf6 50%, #ec4899 75%, #10b981 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #10b981, #f59e0b, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Nutria brand colors */
+.text-nutria-green { color: #10b981; }
+.text-nutria-orange { color: #f59e0b; }
+.text-nutria-purple { color: #8b5cf6; }
+.text-nutria-yellow { color: #fbbf24; }
+.text-nutria-pink { color: #ec4899; }
+
+.bg-nutria-green { background-color: #10b981; }
+.bg-nutria-orange { background-color: #f59e0b; }
+.bg-nutria-purple { background-color: #8b5cf6; }
+.bg-nutria-yellow { background-color: #fbbf24; }
+.bg-nutria-pink { background-color: #ec4899; }
+
+/* NFT gradient backgrounds */
+.bg-nft-gold {
+  background: linear-gradient(135deg, #ffd700, #ffed4a);
+}
+
+.bg-nft-purple {
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
+}
+
+.bg-nft-platinum {
+  background: linear-gradient(135deg, #e5e4e2, #c0c0c0);
+}
+
+/* Custom buttons */
+.btn-hero {
+  @apply bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300;
+}
+
+.btn-secondary {
+  @apply border-slate-600 text-slate-300 hover:bg-slate-800 px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300;
+}
+
+/* Cards */
+.card-nutria {
+  @apply bg-card/50 backdrop-blur-sm border border-border rounded-xl p-6 hover:bg-card/70 transition-all duration-300;
+}
+
+.card-nft {
+  @apply bg-card/50 backdrop-blur-sm border border-border rounded-xl p-4 hover:bg-card/70 transition-all duration-300 relative;
+}
+
+/* Tech gradient */
+.bg-tech-gradient {
+  background: linear-gradient(135deg, #10b981, #8b5cf6);
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--accent-foreground));
+}
